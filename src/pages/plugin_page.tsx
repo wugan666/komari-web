@@ -6,6 +6,15 @@ import { SURFACE_MOTION } from "@/lib/motion";
 
 // 插件公开页面（visibility=public）：通过公开路由直接访问，不进导航。
 // 内容来自无需鉴权的 /api/plugin/:short/* 后端路由。
+// 插件页文件路径来自地址栏：逐段编码并拒绝 ..，否则可以把任意同源地址嵌进管理后台
+function pluginFilePath(file: string) {
+  const segments = file.split("/").filter(Boolean);
+  if (!segments.length || segments.some((segment) => segment === ".." || segment === "." || segment.includes("\\"))) {
+    return null;
+  }
+  return segments.map(encodeURIComponent).join("/");
+}
+
 export default function PluginPage() {
   const { t } = useTranslation();
   const params = useParams<{ short: string; "*": string }>();
@@ -24,7 +33,7 @@ export default function PluginPage() {
       </motion.div>
     );
   }
-  const src = `/api/plugin/${encodeURIComponent(short)}/${filepath}`;
+  const src = `/api/plugin/${encodeURIComponent(short)}/${pluginFilePath(filepath) ?? ""}`;
   return (
     <motion.div
       // surface 层：插件页整页淡入，iframe 本身不做任何位移（避免重绘闪烁）

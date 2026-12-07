@@ -205,7 +205,13 @@ const TerminalSession = ({
     const fitAddon = new FitAddon();
     const searchAddon = new SearchAddon();
     const webLinksAddon = new WebLinksAddon();
-    const clipboardAddon = new ClipboardAddon();
+    // 终端输出不可信：允许它写剪贴板（OSC 52 复制），但绝不让它读取管理员的剪贴板
+    const clipboardAddon = new ClipboardAddon(undefined, {
+      readText: async () => "",
+      writeText: async (_selection, text) => {
+        await navigator.clipboard.writeText(text);
+      },
+    });
     const host = hostRef.current;
     let disposed = false;
     let firstBinary = false;
