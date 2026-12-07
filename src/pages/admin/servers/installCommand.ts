@@ -37,7 +37,8 @@ export function buildInstallCommand(
     if (scriptDomain.startsWith("http")) {
       return scriptDomain.replace(/\/+$/, "");
     }
-    return `http://${scriptDomain.replace(/\/+$/, "")}`;
+    // 安装命令以 root 执行，未写协议时一律走 HTTPS，避免被中间人替换脚本
+    return `https://${scriptDomain.replace(/\/+$/, "")}`;
   })();
   // 控制器自身提供的 Agent 安装包入口（install.sh + 二进制 + 校验），不走 GitHub。
   const controllerBase = `${host}/download/agent`;
