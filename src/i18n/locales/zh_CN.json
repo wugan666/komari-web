@@ -1285,7 +1285,36 @@
       "tips": "为了避免频繁发送通知，我们设置了宽限期：</br> <b>宽限期</b>：客户端离线后，如果在这段时间内没有重新上线，就会发送离线通知",
       "title": "离线通知"
     },
-    "title": "通知"
+    "title": "通知",
+    "push": {
+      "title": "iOS 推送",
+      "intro": "把事件通知推送到 Komari iOS 客户端（APNs），与通知渠道互不影响：只要「开启通知」打开就会发送。设备在 iOS 客户端登录并允许通知后自动登记。需要 Apple 开发者账号里创建的 APNs Key（.p8）。",
+      "credentials": "APNs 凭据",
+      "enabled": "启用 iOS 推送",
+      "enabled_desc": "开启后，事件通知会同时推送到下面登记的设备。",
+      "team_id": "Team ID",
+      "team_id_desc": "Apple 开发者账号的 Team ID（10 位）。",
+      "key_id": "Key ID",
+      "key_id_desc": "在开发者后台 Keys 页面创建的 APNs Key 的 Key ID。",
+      "bundle_id": "Bundle ID",
+      "bundle_id_desc": "iOS 客户端的 Bundle ID，也是 APNs topic。",
+      "private_key": "APNs 私钥",
+      "private_key_desc": "粘贴 .p8 文件的全部内容。保存后不会再显示。",
+      "private_key_saved": "私钥已保存，留空则不修改；粘贴新的 .p8 内容可替换。",
+      "devices": "已登记设备",
+      "no_devices": "还没有设备。在 iOS 客户端登录并允许通知后会出现在这里。",
+      "device_name": "设备",
+      "environment": "环境",
+      "last_seen": "最近登记",
+      "remove": "移除",
+      "env_production": "正式",
+      "env_development": "开发",
+      "test": "发送测试",
+      "test_result": "已送达 {{ok}}/{{total}}",
+      "test_failed_item": "{{name}}：{{reason}}",
+      "saved": "已保存",
+      "removed": "已移除"
+    }
   },
   "notificationUpgrade": {
     "acknowledge": "知道了",

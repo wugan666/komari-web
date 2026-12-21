@@ -33,11 +33,13 @@ import {
   SlidersHorizontal,
   PanelsTopLeft,
   KeyRound,
+  Smartphone,
 } from "lucide-react";
 
 
 // Map icon names defined in menuConfig.json to their components
 export const iconMap: Record<string, React.ComponentType<any>> = {
+  Smartphone,
   Server,
   Bolt,
   Home,

@@ -62,6 +62,11 @@
           "labelKey": "notification.offline.title",
           "path": "/admin/notification/offline",
           "icon": "Unplug"
+        },
+        {
+          "labelKey": "notification.push.title",
+          "path": "/admin/notification/push",
+          "icon": "Smartphone"
         }
       ]
     },

@@ -1285,7 +1285,36 @@
       "tips": "為了避免頻繁傳送通知，我們設定了寬限期：</br> <b>寬限期</b>：客戶端離線後，如果在這段時間內沒有重新上線，就會傳送離線通知",
       "title": "離線通知"
     },
-    "title": "通知"
+    "title": "通知",
+    "push": {
+      "title": "iOS 推播",
+      "intro": "把事件通知推播到 Komari iOS 用戶端（APNs），與通知管道互不影響：只要「開啟通知」打開就會傳送。裝置在 iOS 用戶端登入並允許通知後自動登記。需要 Apple 開發者帳號裡建立的 APNs Key（.p8）。",
+      "credentials": "APNs 憑證",
+      "enabled": "啟用 iOS 推播",
+      "enabled_desc": "開啟後，事件通知會同時推播到下面登記的裝置。",
+      "team_id": "Team ID",
+      "team_id_desc": "Apple 開發者帳號的 Team ID（10 位）。",
+      "key_id": "Key ID",
+      "key_id_desc": "在開發者後台 Keys 頁面建立的 APNs Key 的 Key ID。",
+      "bundle_id": "Bundle ID",
+      "bundle_id_desc": "iOS 用戶端的 Bundle ID，也是 APNs topic。",
+      "private_key": "APNs 私鑰",
+      "private_key_desc": "貼上 .p8 檔案的全部內容。儲存後不會再顯示。",
+      "private_key_saved": "私鑰已儲存，留空則不修改；貼上新的 .p8 內容可替換。",
+      "devices": "已登記裝置",
+      "no_devices": "還沒有裝置。在 iOS 用戶端登入並允許通知後會出現在這裡。",
+      "device_name": "裝置",
+      "environment": "環境",
+      "last_seen": "最近登記",
+      "remove": "移除",
+      "env_production": "正式",
+      "env_development": "開發",
+      "test": "傳送測試",
+      "test_result": "已送達 {{ok}}/{{total}}",
+      "test_failed_item": "{{name}}：{{reason}}",
+      "saved": "已儲存",
+      "removed": "已移除"
+    }
   },
   "notificationUpgrade": {
     "acknowledge": "知道了",

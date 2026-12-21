@@ -1285,7 +1285,36 @@
       "tips": "To prevent frequent notifications, we use a grace period:</br> <b>Grace Period</b>: If a client goes offline and doesn't reconnect within this time, an offline notification will be sent.",
       "title": "Offline"
     },
-    "title": "Notification"
+    "title": "Notification",
+    "push": {
+      "title": "iOS Push",
+      "intro": "Push event notifications to the Komari iOS app (APNs). This is independent of the notification channels and sends whenever notifications are enabled. Devices register automatically after signing in to the iOS app and allowing notifications. Requires an APNs key (.p8) from an Apple Developer account.",
+      "credentials": "APNs credentials",
+      "enabled": "Enable iOS push",
+      "enabled_desc": "When on, event notifications are also pushed to the devices below.",
+      "team_id": "Team ID",
+      "team_id_desc": "The 10-character Team ID of your Apple Developer account.",
+      "key_id": "Key ID",
+      "key_id_desc": "Key ID of the APNs key created under Keys in the developer portal.",
+      "bundle_id": "Bundle ID",
+      "bundle_id_desc": "Bundle ID of the iOS app, used as the APNs topic.",
+      "private_key": "APNs private key",
+      "private_key_desc": "Paste the full content of the .p8 file. It is not shown again after saving.",
+      "private_key_saved": "A key is saved; leave empty to keep it, or paste a new .p8 to replace it.",
+      "devices": "Registered devices",
+      "no_devices": "No devices yet. They appear here after signing in to the iOS app and allowing notifications.",
+      "device_name": "Device",
+      "environment": "Environment",
+      "last_seen": "Last registered",
+      "remove": "Remove",
+      "env_production": "Production",
+      "env_development": "Development",
+      "test": "Send test",
+      "test_result": "Delivered {{ok}}/{{total}}",
+      "test_failed_item": "{{name}}: {{reason}}",
+      "saved": "Saved",
+      "removed": "Removed"
+    }
   },
   "notificationUpgrade": {
     "acknowledge": "Got it",

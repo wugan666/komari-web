@@ -206,6 +206,10 @@ export const routes: RouteObject[] = [
             path: "general",
             ...page(() => import("./pages/admin/notification/general")),
           },
+          {
+            path: "push",
+            ...page(() => import("./pages/admin/notification/push")),
+          },
         ],
       },
       {
