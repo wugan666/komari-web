@@ -61,6 +61,10 @@ export function buildInstallCommand(
   if (installOptions.enableGpu) {
     args.push("--gpu");
   }
+  // Rust 精简版只有 Linux 二进制；其他平台忽略该选项
+  if (installOptions.rustAgent && selectedPlatform === "linux") {
+    args.push("--install-variant", "rust");
+  }
   const ghproxy = installOptions.ghproxy.trim();
   if (enableGhproxy && ghproxy) {
     const finalUrl = (

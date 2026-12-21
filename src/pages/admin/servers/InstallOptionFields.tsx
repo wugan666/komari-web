@@ -178,6 +178,34 @@ export default function InstallOptionFields({
             {t("admin.nodeTable.enableGpuMonitoring", "启用详细 GPU 监控")}
           </label>
         </Flex>
+        <Flex gap="2" align="center">
+          <Checkbox
+            checked={installOptions.rustAgent}
+            onCheckedChange={(checked) =>
+              setInstallOptions((prev) => ({
+                ...prev,
+                rustAgent: Boolean(checked),
+              }))
+            }
+          />
+          <label
+            className={optionLabelClassName}
+            onClick={() =>
+              setInstallOptions((prev) => ({
+                ...prev,
+                rustAgent: !prev.rustAgent,
+              }))
+            }
+          >
+            {t("admin.nodeTable.rustAgent", "Rust 精简版 Agent")}
+          </label>
+          <Tips size="14">
+            {t(
+              "admin.nodeTable.rustAgent_tip",
+              "仅 Linux。只上报监控与 Ping，内存约 4 MB；没有远程终端、远程命令、文件管理和三网回程，GPU 等高级监控参数会被忽略。"
+            )}
+          </Tips>
+        </Flex>
       </div>
 
       <Flex direction="column" gap="2">

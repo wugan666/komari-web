@@ -8,6 +8,8 @@ export type InstallOptions = {
   memoryIncludeCache: boolean;
   getIpAddrFromNic: boolean;
   enableGpu: boolean;
+  /** 安装 Rust 精简版 Agent（仅 Linux：监控与 Ping，无远程控制） */
+  rustAgent: boolean;
   ghproxy: string;
   dir: string;
   serviceName: string;
@@ -26,6 +28,7 @@ export const DEFAULT_INSTALL_OPTIONS: InstallOptions = {
   memoryIncludeCache: false,
   getIpAddrFromNic: false,
   enableGpu: false,
+  rustAgent: false,
   ghproxy: "",
   dir: "",
   serviceName: "",

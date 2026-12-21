@@ -151,6 +151,8 @@
         "title": "还没有任何服务器"
       },
       "enableGpuMonitoring": "启用详细 GPU 监控",
+      "rustAgent": "Rust 精简版 Agent",
+      "rustAgent_tip": "仅 Linux。只上报监控与 Ping，内存约 4 MB；没有远程终端、远程命令、文件管理和三网回程，GPU 等高级监控参数会被忽略。",
       "errorLoadNodeList": "无法加载节点列表",
       "errorRefreshNodeList": "刷新列表失败",
       "excludeNics": "排除特定网卡",
