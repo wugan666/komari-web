@@ -151,8 +151,8 @@
         "title": "還沒有任何伺服器"
       },
       "enableGpuMonitoring": "啟用詳細 GPU 監控",
-      "rustAgent": "Rust 精簡版 Agent",
-      "rustAgent_tip": "僅 Linux。只回報監控與 Ping，記憶體約 4 MB；沒有遠端終端、遠端命令、檔案管理和三網回程，GPU 等進階監控參數會被忽略。",
+      "rustAgent": "Rust 版 Agent",
+      "rustAgent_tip": "僅 Linux。功能與 Go 版一致，記憶體佔用更小。",
       "errorLoadNodeList": "無法載入節點列表",
       "errorRefreshNodeList": "重新整理列表失敗",
       "excludeNics": "排除特定網卡",

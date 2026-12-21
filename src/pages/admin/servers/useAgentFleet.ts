@@ -11,11 +11,22 @@ export type AgentConflict = {
   last_ip: string;
 };
 
-/** 支持主控下发“切换版本”的最低 Agent 版本 */
+/** 支持主控下发“切换版本”的最低 Agent 版本（Go 版 / Rust 版） */
 export const MIN_REMOTE_UPGRADE_VERSION = "2.0.4";
+export const MIN_REMOTE_UPGRADE_VERSION_RS = "0.2.0";
+
+/** Rust 版 Agent 上报的版本带 rs- 前缀，对应主控的 VERSION-rs */
+export const isRustAgent = (version: string) => /^rs-/i.test((version || "").trim());
+
+/** 显示用：Rust 版的托管版本也带上 rs- 前缀 */
+export const agentVersionLabel = (agentVersion: string, version: string) =>
+  version && isRustAgent(agentVersion) ? `rs-${version}` : version;
+
+export const minRemoteUpgradeVersion = (version: string) =>
+  isRustAgent(version) ? `rs-${MIN_REMOTE_UPGRADE_VERSION_RS}` : MIN_REMOTE_UPGRADE_VERSION;
 
 const parseVersion = (version: string): number[] | null => {
-  const match = /^v?(\d+)\.(\d+)\.(\d+)$/.exec((version || "").trim());
+  const match = /^(?:rs-)?v?(\d+)\.(\d+)\.(\d+)$/i.exec((version || "").trim());
   return match ? [Number(match[1]), Number(match[2]), Number(match[3])] : null;
 };
 
@@ -34,7 +45,10 @@ export const isOutdated = (version: string, hosted: string) =>
   (compareVersions(version, hosted) ?? 0) < 0;
 
 export const supportsRemoteUpgrade = (version: string) =>
-  (compareVersions(version, MIN_REMOTE_UPGRADE_VERSION) ?? -1) >= 0;
+  (compareVersions(
+    version,
+    isRustAgent(version) ? MIN_REMOTE_UPGRADE_VERSION_RS : MIN_REMOTE_UPGRADE_VERSION,
+  ) ?? -1) >= 0;
 
 export type UpgradeResult = "queued" | "unsupported" | "failed";
 
@@ -45,6 +59,7 @@ const UPGRADE_TIMEOUT_MS = 120_000;
 export default function useAgentFleet(nodes: NodeDetail[]) {
   const { t } = useTranslation();
   const [hostedVersion, setHostedVersion] = useState("");
+  const [hostedRsVersion, setHostedRsVersion] = useState("");
   const [conflicts, setConflicts] = useState<Record<string, AgentConflict>>({});
   /** uuid -> 是否在线；首次返回前为 null */
   const [online, setOnline] = useState<Record<string, boolean> | null>(null);
@@ -59,6 +74,12 @@ export default function useAgentFleet(nodes: NodeDetail[]) {
       .then((response) => (response.ok ? response.text() : ""))
       .then((text) => {
         if (!cancelled && parseVersion(text)) setHostedVersion(text.trim());
+      })
+      .catch(() => {});
+    fetch("/download/agent/VERSION-rs", { cache: "no-store" })
+      .then((response) => (response.ok ? response.text() : ""))
+      .then((text) => {
+        if (!cancelled && parseVersion(text)) setHostedRsVersion(text.trim());
       })
       .catch(() => {});
 
@@ -88,13 +109,20 @@ export default function useAgentFleet(nodes: NodeDetail[]) {
     };
   }, []);
 
+  /** 节点对应变体的托管版本：Go 版看 VERSION，Rust 版看 VERSION-rs */
+  const hostedFor = useCallback(
+    (version: string) => (isRustAgent(version) ? hostedRsVersion : hostedVersion),
+    [hostedVersion, hostedRsVersion],
+  );
+
   const upgrade = useCallback(
     async (uuid: string, currentVersion: string): Promise<UpgradeResult> => {
-      if (!hostedVersion || !supportsRemoteUpgrade(currentVersion)) return "unsupported";
+      const target = hostedFor(currentVersion);
+      if (!target || !supportsRemoteUpgrade(currentVersion)) return "unsupported";
       try {
         await getRPC2Client().call("admin:switchAgentVersion", {
           uuid,
-          version: hostedVersion,
+          version: target,
         });
         setUpgrading((current) => ({ ...current, [uuid]: Date.now() }));
         return "queued";
@@ -102,7 +130,7 @@ export default function useAgentFleet(nodes: NodeDetail[]) {
         return "failed";
       }
     },
-    [hostedVersion],
+    [hostedFor],
   );
 
   // 升级结果：节点以托管版本重新上报即成功；超时仍是旧版本则提示去看 Agent 日志
@@ -113,7 +141,7 @@ export default function useAgentFleet(nodes: NodeDetail[]) {
     for (const [uuid, since] of Object.entries(pending)) {
       const node = nodes.find((item) => item.uuid === uuid);
       if (!node) continue;
-      if (!isOutdated(node.version, hostedVersion)) {
+      if (!isOutdated(node.version, hostedFor(node.version))) {
         toast.success(t("admin.nodeTable.agentUpgradeDone", { name: node.name, version: node.version }));
       } else if (Date.now() - since > UPGRADE_TIMEOUT_MS) {
         toast.error(t("admin.nodeTable.agentUpgradeTimeout", { name: node.name, version: node.version }));
@@ -122,9 +150,9 @@ export default function useAgentFleet(nodes: NodeDetail[]) {
       }
     }
     if (Object.keys(remaining).length !== Object.keys(pending).length) setUpgrading(remaining);
-  }, [nodes, hostedVersion, t]);
+  }, [nodes, hostedFor, t]);
 
-  return { hostedVersion, conflicts, online, upgrading, upgrade };
+  return { hostedVersion, hostedRsVersion, hostedFor, conflicts, online, upgrading, upgrade };
 }
 
 export type AgentFleet = ReturnType<typeof useAgentFleet>;

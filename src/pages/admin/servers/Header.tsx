@@ -38,9 +38,18 @@ const Header = ({
   // 有勾选时只升级勾选的节点，否则升级全部落后的节点
   const outdatedNodes = nodes.filter(
     (node) =>
-      isOutdated(node.version, fleet.hostedVersion) &&
+      isOutdated(node.version, fleet.hostedFor(node.version)) &&
       (selectedNodes.length === 0 || selectedNodes.includes(node.uuid)),
   );
+  // Go 版与 Rust 版各有托管版本，混合部署时两个都显示
+  const hostedLabel = [
+    fleet.hostedVersion,
+    fleet.hostedRsVersion && outdatedNodes.some((node) => node.version.startsWith("rs-"))
+      ? `rs-${fleet.hostedRsVersion}`
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" / ");
   const handleUpgradeAgents = async () => {
     setUpgrading(true);
     const results = await Promise.all(
@@ -50,7 +59,7 @@ const Header = ({
     const count = (kind: string) => results.filter((result) => result === kind).length;
     toast.info(
       t("admin.nodeTable.agentUpgradeSummary", {
-        version: fleet.hostedVersion,
+        version: hostedLabel,
         queued: count("queued"),
         unsupported: count("unsupported"),
         failed: count("failed"),
@@ -111,7 +120,7 @@ const Header = ({
               color="amber"
               disabled={upgrading}
               onClick={handleUpgradeAgents}
-              title={t("admin.nodeTable.agentUpgradeHint", { version: fleet.hostedVersion })}
+              title={t("admin.nodeTable.agentUpgradeHint", { version: hostedLabel })}
             >
               <ArrowUpCircle size={16} />
               {t("admin.nodeTable.agentUpgradeAll", { count: outdatedNodes.length })}

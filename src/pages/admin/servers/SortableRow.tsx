@@ -15,8 +15,9 @@ import { useKmReducedMotion } from "@/components/motion/MotionProvider";
 import ActionButtons from "./ActionButtons";
 import DetailView from "./DetailView";
 import {
+  agentVersionLabel,
   isOutdated,
-  MIN_REMOTE_UPGRADE_VERSION,
+  minRemoteUpgradeVersion,
   type AgentConflict,
   type AgentFleet,
 } from "./useAgentFleet";
@@ -75,14 +76,17 @@ const SortableRow = ({
     toast.success(t("copy_success"));
   }
   const outdated = isOutdated(node.version, hostedVersion);
+  const hostedLabel = agentVersionLabel(node.version, hostedVersion);
   const lastSeen = node.last_seen_at ? new Date(node.last_seen_at) : null;
   async function upgradeAgent() {
     const result = await upgrade(node.uuid, node.version);
     if (result === "queued") {
-      toast.success(t("admin.nodeTable.agentUpgradeQueued", { version: hostedVersion }));
+      toast.success(t("admin.nodeTable.agentUpgradeQueued", { version: hostedLabel }));
     } else if (result === "unsupported") {
       toast.warning(
-        t("admin.nodeTable.agentUpgradeUnsupported", { version: MIN_REMOTE_UPGRADE_VERSION }),
+        t("admin.nodeTable.agentUpgradeUnsupported", {
+          version: minRemoteUpgradeVersion(node.version),
+        }),
       );
     } else {
       toast.error(t("admin.nodeTable.agentUpgradeOffline"));
@@ -183,10 +187,10 @@ const SortableRow = ({
             <Badge
               color="amber"
               className="cursor-pointer"
-              title={t("admin.nodeTable.agentUpgradeHint", { version: hostedVersion })}
+              title={t("admin.nodeTable.agentUpgradeHint", { version: hostedLabel })}
               onClick={upgradeAgent}
             >
-              ↑ {hostedVersion}
+              ↑ {hostedLabel}
             </Badge>
           )}
           {conflict && (

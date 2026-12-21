@@ -151,8 +151,8 @@
         "title": "No servers yet"
       },
       "enableGpuMonitoring": "Enable detailed GPU monitoring",
-      "rustAgent": "Slim Rust agent",
-      "rustAgent_tip": "Linux only. Reports metrics and ping results with about 4 MB of memory; no remote terminal, remote commands, file management or return-route probes, and advanced options such as GPU monitoring are ignored.",
+      "rustAgent": "Rust agent",
+      "rustAgent_tip": "Linux only. Same features as the Go agent with a smaller memory footprint.",
       "errorLoadNodeList": "Unable to load the node list",
       "errorRefreshNodeList": "Failed to refresh the list",
       "excludeNics": "Exclude specific network interfaces.",
