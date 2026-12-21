@@ -28,6 +28,24 @@ export class ApiError extends Error {
   }
 }
 
+type StepUpHandler = () => Promise<boolean>;
+let stepUpHandler: StepUpHandler | null = null;
+
+/** 由 StepUpPromptHost 注册：弹出 2FA 二次验证，验证成功返回 true，取消返回 false */
+export function setStepUpHandler(handler: StepUpHandler | null) {
+  stepUpHandler = handler;
+}
+
+/** 服务器是否因缺少 2FA 二次验证而拒绝了请求 */
+export function isStepUpRequired(message: string | undefined | null): boolean {
+  return Boolean(message && /2fa code is required/i.test(message));
+}
+
+/** 请用户完成 2FA 二次验证；没有注册界面或用户取消时返回 false */
+export function promptStepUp(): Promise<boolean> {
+  return stepUpHandler ? stepUpHandler() : Promise.resolve(false);
+}
+
 export interface RequestOptions extends Omit<RequestInit, "body"> {
   /** 以 JSON 发送的请求体；提供时默认方法为 POST */
   json?: unknown;
@@ -38,6 +56,11 @@ export interface RequestOptions extends Omit<RequestInit, "body"> {
    * 对直接返回数组/对象、没有 status 字段的接口没有影响。
    */
   expectSuccess?: boolean;
+  /**
+   * 服务器要求 2FA 二次验证时弹出验证框，验证后重试一次。
+   * 只给没有自带验证码输入的敏感操作使用（安装、导入、上传等）。
+   */
+  stepUp?: boolean;
 }
 
 type Envelope = { status?: unknown; message?: unknown; data?: unknown };
@@ -58,7 +81,21 @@ async function readJson(response: Response): Promise<unknown> {
 /** 发起请求并返回解析后的 JSON 响应体；失败时抛出 ApiError */
 export async function requestJson<T = unknown>(
   input: string,
-  { json, body, expectSuccess = true, headers, method, ...init }: RequestOptions = {},
+  { stepUp = false, ...options }: RequestOptions = {},
+): Promise<T> {
+  try {
+    return await requestOnce<T>(input, options);
+  } catch (error) {
+    if (stepUp && error instanceof ApiError && isStepUpRequired(error.message) && (await promptStepUp())) {
+      return requestOnce<T>(input, options);
+    }
+    throw error;
+  }
+}
+
+async function requestOnce<T>(
+  input: string,
+  { json, body, expectSuccess = true, headers, method, ...init }: RequestOptions,
 ): Promise<T> {
   const hasJson = json !== undefined;
   const response = await fetch(input, {

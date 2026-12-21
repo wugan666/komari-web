@@ -1,3 +1,5 @@
+import { isStepUpRequired, promptStepUp } from "@/lib/http";
+
 export const CHUNK_SIZE = 5 * 1024 * 1024;
 const WORKER_COUNT = 5;
 const MAX_ATTEMPTS = 4;
@@ -95,13 +97,26 @@ export function createChunkUploadTask(basePath: string): ChunkUploadTask {
       onProgress: (progress: number) => void,
     ): Promise<T | undefined> {
       try {
-        const initResponse = await fetch(`${basePath}/init`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ purpose, size: file.size, filename: file.name }),
-          signal: controller.signal,
-        });
-        const initPayload = (await initResponse.json()) as InitResponse;
+        const requestInit = async () => {
+          const response = await fetch(`${basePath}/init`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ purpose, size: file.size, filename: file.name }),
+            signal: controller.signal,
+          });
+          const payload = (await response.json().catch(() => ({}))) as InitResponse;
+          return { response, payload };
+        };
+        let { response: initResponse, payload: initPayload } = await requestInit();
+        // 开始上传需要 2FA 二次验证：验证后重试一次
+        if (
+          !initResponse.ok &&
+          isStepUpRequired(initPayload.message) &&
+          !cancelled &&
+          (await promptStepUp())
+        ) {
+          ({ response: initResponse, payload: initPayload } = await requestInit());
+        }
         if (!initResponse.ok || initPayload.status !== "success") {
           throw new Error(initPayload.message || `HTTP ${initResponse.status}`);
         }

@@ -1,3 +1,4 @@
+import { ensureStepUp } from "@/components/auth/stepUpPrompt";
 import { useTranslation } from "react-i18next";
 import { Button, Dialog, Flex, Text } from "@radix-ui/themes";
 import {
@@ -419,8 +420,15 @@ export default function SiteSettings() {
       <SettingCardIconButton
         title={t("settings.site.backup_download")}
         description={t("settings.site.backup_download_description")}
-        onClick={() => {
-          window.open("/api/admin/download/backup", "_blank");
+        onClick={async () => {
+          // 下载备份需要 2FA 二次验证；验证框之后不再处于点击手势中，用下载链接代替弹窗
+          if (!(await ensureStepUp())) return;
+          const link = document.createElement("a");
+          link.href = "/api/admin/download/backup";
+          link.download = "";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
         }}
         className="km-setting-card"
       >

@@ -38,7 +38,11 @@ export const setThemeActive = (themeShort: string) =>
 
 export const updateThemeFromSource = (themeShort: string) =>
   withServerMessage(
-    api.post("/api/admin/theme/update", { short: themeShort, useOriginalUrl: true }, { expectSuccess: false }),
+    api.post(
+      "/api/admin/theme/update",
+      { short: themeShort, useOriginalUrl: true },
+      { expectSuccess: false, stepUp: true },
+    ),
     "Update failed",
   );
 
@@ -60,7 +64,7 @@ export async function importThemeFromUrl(url: string, preview: boolean, fallback
     api.post<ImportResponse | null>(
       preview ? "/api/admin/theme/import?preview=true" : "/api/admin/theme/import",
       { url },
-      { expectSuccess: false },
+      { expectSuccess: false, stepUp: true },
     ),
     fallback,
   );

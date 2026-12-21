@@ -15,7 +15,12 @@ export interface MarketResponse<T> {
 export async function marketRequest<T = unknown>(url: string, options?: RequestOptions) {
   let payload: MarketResponse<T> | null;
   try {
-    payload = await requestJson<MarketResponse<T> | null>(url, { ...options, expectSuccess: false });
+    payload = await requestJson<MarketResponse<T> | null>(url, {
+      // 从市场安装需要 2FA 二次验证
+      stepUp: true,
+      ...options,
+      expectSuccess: false,
+    });
   } catch (error) {
     if (error instanceof ApiError) {
       throw new Error(serverMessage(error) || `HTTP ${error.status}`);

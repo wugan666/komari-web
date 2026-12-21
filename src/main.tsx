@@ -21,6 +21,7 @@ import Loading from "./components/loading";
 import { PublicInfoProvider } from "./contexts/PublicInfoContext";
 import { OfflineIndicator } from "./components/OfflineIndicator";
 import { Toaster } from "./components/ui/sonner";
+import { StepUpPromptHost } from "./components/auth/StepUpPromptHost";
 import { RPC2Provider } from "./contexts/RPC2Context";
 import { NodeListProvider } from "./contexts/NodeListContext";
 import { MotionProvider } from "./components/motion/MotionProvider";
@@ -101,6 +102,7 @@ const App = () => {
             {isRestrictedGuideRoute ? (
               <>
                 <Toaster />
+                <StepUpPromptHost />
                 <NavigationProgress />
                 {routing}
               </>
@@ -109,6 +111,7 @@ const App = () => {
                 <PublicInfoProvider>
                   <NodeListProvider>
                     <Toaster />
+                    <StepUpPromptHost />
                     <OfflineIndicator />
                     <NavigationProgress />
                     {routing}

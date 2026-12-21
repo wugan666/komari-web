@@ -1,4 +1,5 @@
 import { decodeMetricResult } from "./metricWire";
+import { isStepUpRequired, promptStepUp } from "./http";
 import type {
   JSONRPC2Request,
   JSONRPC2Response,
@@ -380,9 +381,32 @@ export class RPC2Client {
   }
 
   /**
-   * 自动选择调用方式（优先使用 WebSocket）
+   * 自动选择调用方式（优先使用 WebSocket）。
+   * 服务器要求 2FA 二次验证时弹出验证框，验证后重试一次；
+   * admin:exec 的页面自带验证码输入，不在这里处理。
    */
   async call<TParams = any, TResult = any>(
+    method: string,
+    params?: TParams,
+    options: RPC2CallOptions = {}
+  ): Promise<TResult> {
+    try {
+      return await this.callOnce<TParams, TResult>(method, params, options);
+    } catch (error) {
+      if (
+        method !== "admin:exec" &&
+        !options.notification &&
+        error instanceof Error &&
+        isStepUpRequired(error.message) &&
+        (await promptStepUp())
+      ) {
+        return this.callOnce<TParams, TResult>(method, params, options);
+      }
+      throw error;
+    }
+  }
+
+  private async callOnce<TParams = any, TResult = any>(
     method: string,
     params?: TParams,
     options: RPC2CallOptions = {}

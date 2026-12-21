@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { createRandomId } from "@/utils/randomId";
+import { isStepUpRequired, promptStepUp } from "@/lib/http";
 import {
   cacheTransferChunkSize,
   getCachedTransferChunkSize,
@@ -302,7 +303,11 @@ export const useRemoteFileUpload = (
         });
       };
 
-      const send = async (operation: string, init?: RequestInit) => {
+      const send = async (
+        operation: string,
+        init?: RequestInit,
+        retried = false,
+      ): Promise<UploadSessionResponse> => {
         const response = await fetch(uploadEndpoint(uuid!, operation), {
           ...init,
           signal: controller.signal,
@@ -311,6 +316,10 @@ export const useRemoteFileUpload = (
           | { message?: string; data?: Record<string, unknown> }
           | null;
         if (!response.ok || !payload?.data) {
+          // 开始上传需要 2FA 二次验证：验证后重试一次
+          if (!retried && isStepUpRequired(payload?.message) && (await promptStepUp())) {
+            return send(operation, init, true);
+          }
           throw new UploadRequestError(payload?.message || `Upload failed (${response.status})`, response.status);
         }
         return payload.data as unknown as UploadSessionResponse;
