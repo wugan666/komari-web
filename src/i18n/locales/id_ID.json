@@ -694,6 +694,7 @@
     "today": "Hari ini",
     "topCpu": "Peringkat penggunaan CPU",
     "topMem": "Peringkat penggunaan memori",
+    "topSteal": "Peringkat CPU steal",
     "topTraffic": "Peringkat konsumsi lalu lintas",
     "traffic24h": "Lalu lintas 24 jam terakhir",
     "trafficChartAria": "Grafik lalu lintas 24 jam terakhir, menampilkan kecepatan unggah/unduh dan lalu lintas kumulatif",
@@ -804,6 +805,7 @@
       "ping": "Ringkasan jalur paling stabil, jitter tertinggi, dan packet loss tertinggi",
       "resources": "Total kapasitas inti CPU, memori, dan disk seluruh klaster",
       "shortcuts": "Akses cepat ke manajemen server, meja kerja jarak jauh, dan notifikasi",
+      "steal": "Porsi waktu CPU yang diambil VM lain di host yang sama; nilai tinggi menandakan overselling",
       "traffic": "Tren trafik 24 jam terakhir dan peringkat node pemakai terbanyak",
       "trafficQuota": "Peringkat pemakaian kuota trafik bulanan dan hitung mundur reset",
       "uptime": "Peringatan reboot 24 jam terakhir dan waktu aktif terlama"
@@ -821,6 +823,7 @@
       "ping": "Kualitas jaringan",
       "resources": "Kapasitas sumber daya",
       "shortcuts": "Aksi cepat",
+      "steal": "Peringkat CPU steal",
       "traffic": "Lalu lintas 24 jam",
       "trafficQuota": "Kuota trafik",
       "uptime": "Reboot & waktu aktif"
@@ -1712,6 +1715,10 @@
           }
         },
         "cpu": {
+          "steal": {
+            "description": "Persentase CPU steal",
+            "name": "CPU steal"
+          },
           "usage": {
             "description": "Persentase penggunaan CPU",
             "name": "Penggunaan CPU"

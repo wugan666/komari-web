@@ -713,6 +713,7 @@
     "today": "今天",
     "topCpu": "平均 CPU 占用排行",
     "topMem": "平均内存占用百分比排行",
+    "topSteal": "CPU 被抢占排行",
     "topTraffic": "流量消耗排行",
     "traffic24h": "最近24小时流量",
     "trafficChartAria": "最近24小时流量图，显示上传/下载速率与累计流量",
@@ -823,6 +824,7 @@
       "ping": "最稳、波动与丢包率最高的网络链路汇总",
       "resources": "全集群 CPU 核心、内存与磁盘配置总容量",
       "shortcuts": "服务器管理、远程工作台与通知配置快捷入口",
+      "steal": "各机器的 CPU 时间被同宿主机其他虚拟机占走的比例，长期偏高说明商家超售",
       "traffic": "过去 24 小时总流量趋势与高流量节点排行",
       "trafficQuota": "月度流量配额使用率排行与周期重置提醒",
       "uptime": "近期 24 小时内重启告警与最长稳定运行时长"
@@ -840,6 +842,7 @@
       "ping": "网络质量",
       "resources": "资源容量",
       "shortcuts": "快捷操作",
+      "steal": "CPU 被抢占排行",
       "traffic": "24 小时流量",
       "trafficQuota": "流量配额预警",
       "uptime": "近期重启与运行"
@@ -1760,6 +1763,10 @@
           }
         },
         "cpu": {
+          "steal": {
+            "description": "CPU 被抢占百分比",
+            "name": "CPU 被抢占"
+          },
           "usage": {
             "description": "CPU 使用率百分比",
             "name": "CPU 使用率"

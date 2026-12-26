@@ -6,6 +6,7 @@ export type LiveData = {
 export type Record = {
   cpu: {
     usage: number;
+    steal?: number;
   };
   ram: {
     used: number;

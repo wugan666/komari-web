@@ -14,6 +14,7 @@ export interface RecordFormat {
   client: string;
   time: string;
   cpu: number | null;
+  cpu_steal?: number | null;
   gpu: number | null;
   gpu_usage: number | null;
   gpu_memory: number | null;
@@ -46,6 +47,7 @@ export function liveDataToRecords(
     client: client,
     time: data.updated_at || "",
     cpu: data.cpu.usage ?? 0,
+    cpu_steal: data.cpu.steal ?? null,
     gpu: 0,
     gpu_usage: data.gpu?.average_usage ?? 0,
     gpu_memory: data.gpu ?

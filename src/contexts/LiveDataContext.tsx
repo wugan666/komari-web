@@ -26,6 +26,7 @@ const sameStringArray = (left: string[], right: string[]) =>
 
 const sameLiveRecord = (left: LiveRecord, right: LiveRecord) =>
   left.cpu.usage === right.cpu.usage &&
+  left.cpu.steal === right.cpu.steal &&
   left.ram.used === right.ram.used &&
   left.swap.used === right.swap.used &&
   left.load.load1 === right.load.load1 &&
@@ -63,7 +64,10 @@ const mergeLiveData = (
   for (const [uuid, value] of Object.entries(result)) {
     const record = value as any;
     const nextRecord: LiveRecord = {
-      cpu: { usage: typeof record.cpu === "number" ? record.cpu : 0 },
+      cpu: {
+        usage: typeof record.cpu === "number" ? record.cpu : 0,
+        steal: record.cpu_steal,
+      },
       ram: { used: record.ram ?? 0 },
       swap: { used: record.swap ?? 0 },
       load: {

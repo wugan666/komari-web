@@ -244,7 +244,7 @@ export const computeTopAverageItems = (
     for (const point of series.points ?? []) {
       if (point.value == null) continue;
       entry.values.push({ value: point.value, count: point.count });
-      if (point.value > entry.peak) {
+      if (!entry.peakTime || point.value > entry.peak) {
         entry.peak = point.value;
         entry.peakTime = new Date(point.time).getTime();
       }

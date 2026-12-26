@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Button } from "@radix-ui/themes";
 import { useTranslation } from "react-i18next";
-import { Cpu, MemoryStick, RefreshCw } from "lucide-react";
+import { Cpu, MemoryStick, RefreshCw, Users } from "lucide-react";
 import {
   DashboardBoard,
   DashboardWidget,
@@ -21,7 +21,7 @@ import { TrafficQuotaWidget } from "./dashboard/TrafficQuotaWidget";
 import { TrafficWidget } from "./dashboard/TrafficWidget";
 import { UptimeWidget } from "./dashboard/UptimeWidget";
 import { useDashboardData } from "./dashboard/useDashboardData";
-import { CPU_METRIC_KEYS, MEM_METRIC_KEYS } from "./dashboard/utils";
+import { CPU_METRIC_KEYS, MEM_METRIC_KEYS, STEAL_METRIC_KEYS } from "./dashboard/utils";
 
 const Dashboard = () => {
   return <DashboardContent />;
@@ -57,6 +57,7 @@ const DashboardContent = () => {
     dbInfo,
     traffic,
     topCpu,
+    topSteal,
     topMem,
     nodeNameMap,
     stats,
@@ -180,6 +181,22 @@ const DashboardContent = () => {
               loading={metricsLoading || nodesLoading}
               limit={limit}
               metricKeys={CPU_METRIC_KEYS}
+              t={t}
+            />
+          )}
+        </DashboardWidget>
+
+        <DashboardWidget id="steal" supportsLimit>
+          {(limit) => (
+            <TopRankCard
+              title={t("dashboard.topSteal", "CPU taken by other VMs")}
+              icon={<Users size={18} />}
+              items={topSteal}
+              loading={metricsLoading || nodesLoading}
+              limit={limit}
+              metricKeys={STEAL_METRIC_KEYS}
+              warnAt={3}
+              dangerAt={10}
               t={t}
             />
           )}

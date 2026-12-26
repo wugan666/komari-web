@@ -713,6 +713,7 @@
     "today": "Today",
     "topCpu": "Top CPU usage",
     "topMem": "Top memory usage",
+    "topSteal": "CPU steal ranking",
     "topTraffic": "Top traffic servers",
     "traffic24h": "Last 24h traffic",
     "trafficChartAria": "Last 24h traffic chart, showing upload and download rate and cumulative traffic",
@@ -823,6 +824,7 @@
       "ping": "Most stable, highest jitter and highest packet-loss links",
       "resources": "Total configured CPU cores, memory and disk capacity",
       "shortcuts": "Quick links to servers, remote workbench and notifications",
+      "steal": "Share of CPU time taken by other VMs on the same host; high values mean overselling",
       "traffic": "24-hour traffic trend chart and top consuming nodes",
       "trafficQuota": "Monthly traffic quota usage ranking and reset countdown",
       "uptime": "Recent 24h reboot alerts and longest continuous uptime"
@@ -840,6 +842,7 @@
       "ping": "Network quality",
       "resources": "Resource capacity",
       "shortcuts": "Quick actions",
+      "steal": "CPU steal ranking",
       "traffic": "24h traffic",
       "trafficQuota": "Traffic quota",
       "uptime": "Reboots & uptime"
@@ -1760,6 +1763,10 @@
           }
         },
         "cpu": {
+          "steal": {
+            "description": "CPU steal percentage",
+            "name": "CPU steal"
+          },
           "usage": {
             "description": "CPU usage percentage",
             "name": "CPU usage"

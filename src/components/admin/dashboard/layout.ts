@@ -15,6 +15,7 @@ export const widgetIds = [
   "liveBandwidth",
   "traffic",
   "cpu",
+  "steal",
   "memory",
   "disk",
   "uptime",
@@ -84,7 +85,7 @@ const item = (
 
 /**
  * 3 套精选预设（6 列桌面下均无空洞且像素级齐平；列表型卡片默认使用 `limit: "auto"` 自适应高度）：
- * 1. balanced（经典默认）：沿用原版默认 7 张卡片布局
+ * 1. balanced（经典默认）：原版 7 张卡片，加上 CPU 被抢占排行
  * 2. panorama（资产与全景）：资源容量、持机成本、流量配额、24h 流量、3D 地球、到期与网络质量
  * 3. network（流量与网络）：24h 流量、实时带宽、流量配额、整行 3D 地球与网络质量
  */
@@ -96,7 +97,8 @@ export const DASHBOARD_PRESETS: readonly DashboardPreset[] = [
       item("database", "compact", "short"),
       item("expiry", "compact", "short", "auto"),
       item("traffic", "wide", "tall", "auto"),
-      item("cpu", "compact", "normal", "auto"),
+      item("cpu", "compact", "short", "auto"),
+      item("steal", "compact", "short", "auto"),
       item("memory", "compact", "short", "auto"),
       item("ping", "full", "short", "auto"),
     ],
@@ -255,17 +257,18 @@ export function parseDashboardConfig(value: unknown): DashboardStoredConfig {
   }
   if (value && typeof value === "object" && !Array.isArray(value)) {
     const record = value as { preset?: unknown; items?: unknown };
-    const items = parseLayoutArray(record.items);
-    if (items) {
-      const matched = matchDashboardPreset(items);
-      return { preset: matched, items };
-    }
+    // 选了预设就始终跟随预设的最新内容，预设新增的卡片才会出现
     if (
       typeof record.preset === "string" &&
       (DASHBOARD_PRESET_IDS as readonly string[]).includes(record.preset)
     ) {
       const presetId = record.preset as DashboardPresetId;
       return { preset: presetId, items: presetLayout(presetId) };
+    }
+    const items = parseLayoutArray(record.items);
+    if (items) {
+      const matched = matchDashboardPreset(items);
+      return { preset: matched, items };
     }
   }
   const fallback = defaultLayout();

@@ -22,6 +22,8 @@ export const TopRankCard = ({
   metricKeys,
   limit = 4,
   loading = false,
+  warnAt = 60,
+  dangerAt = 80,
   t,
 }: {
   title: string;
@@ -30,6 +32,9 @@ export const TopRankCard = ({
   metricKeys: string[];
   limit?: number;
   loading?: boolean;
+  /** 达到这个百分比时进度条变橙 / 变红 */
+  warnAt?: number;
+  dangerAt?: number;
   t: TFunction;
 }) => {
   return (
@@ -84,7 +89,7 @@ export const TopRankCard = ({
           {items.slice(0, limit).map((item, index) => {
             const percent = Math.min(Math.max(item.value, 0), 100);
             const barColor =
-              percent >= 80 ? "red" : percent >= 60 ? "orange" : "green";
+              percent >= dangerAt ? "red" : percent >= warnAt ? "orange" : "green";
             return (
               <motion.div
                 key={item.uuid}

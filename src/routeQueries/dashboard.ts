@@ -15,6 +15,7 @@ import { readCurrentThemeSettings } from "@/utils/saveThemeSettings";
 
 // 指标键放在这里（页面的 dashboard/utils.ts 转导出），预取不必引入页面的动画/格式化代码
 export const CPU_METRIC_KEYS = ["cpu.usage"];
+export const STEAL_METRIC_KEYS = ["cpu.steal"];
 export const MEM_METRIC_KEYS = ["memory.used"];
 export const NET_METRIC_KEYS = ["net.in.rate", "net.out.rate"];
 export const NET_TOTAL_METRIC_KEYS = ["net.total.up", "net.total.down"];
@@ -37,6 +38,7 @@ export const dashboardMetricsQuery = routeQuery("admin/dashboard/metrics", async
       "traffic.up",
       "traffic.down",
       ...CPU_METRIC_KEYS,
+      ...STEAL_METRIC_KEYS,
       ...MEM_METRIC_KEYS,
       PING_LATENCY_METRIC,
     ],
@@ -49,6 +51,7 @@ export const dashboardMetricsQuery = routeQuery("admin/dashboard/metrics", async
       "net.total.up": "last",
       "net.total.down": "last",
       "cpu.usage": "avg",
+      "cpu.steal": "avg",
       "memory.used": "avg",
     },
     fill_empty: true,

@@ -14,6 +14,7 @@ export {
   MEM_METRIC_KEYS,
   NET_METRIC_KEYS,
   NET_TOTAL_METRIC_KEYS,
+  STEAL_METRIC_KEYS,
 } from "@/routeQueries/dashboard";
 export const PING_METRIC_KEYS = [PING_LATENCY_METRIC];
 

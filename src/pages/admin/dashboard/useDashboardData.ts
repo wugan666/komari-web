@@ -34,6 +34,7 @@ import {
   CPU_METRIC_KEYS,
   EXPIRING_SOON_DAYS,
   MEM_METRIC_KEYS,
+  STEAL_METRIC_KEYS,
   miniChartCache,
 } from "./utils";
 import { resolveExpiryLeadDays, selectExpiringNodes } from "./expiry";
@@ -278,6 +279,17 @@ export const useDashboardData = ({
     [metricsRes, nodeNameMap],
   );
 
+  const topSteal = useMemo<TopRankItem[]>(
+    () =>
+      computeTopAverageItems(
+        metricsRes,
+        STEAL_METRIC_KEYS[0],
+        nodeNameMap,
+        (_uuid, value) => value,
+      ),
+    [metricsRes, nodeNameMap],
+  );
+
   const topMem = useMemo<TopRankItem[]>(
     () =>
       computeTopAverageItems(
@@ -413,6 +425,7 @@ export const useDashboardData = ({
     dbInfo,
     traffic,
     topCpu,
+    topSteal,
     topMem,
     nodeNameMap,
     stats,

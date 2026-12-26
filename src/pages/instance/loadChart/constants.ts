@@ -24,7 +24,7 @@ export const DEFAULT_DASHBOARD: DashboardChart[] = [
   {
     id: "cpu",
     title: "CPU",
-    metrics: ["cpu.usage", "load.average"],
+    metrics: ["cpu.usage", "cpu.steal", "load.average"],
     size: "small",
   },
   {

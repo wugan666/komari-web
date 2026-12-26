@@ -10,6 +10,13 @@ export const fallbackCatalog: MetricCatalogItem[] = [
     realtimeValue: (record) => record.cpu,
   },
   {
+    key: "cpu.steal",
+    label: "CPU Steal",
+    kind: "percent",
+    unit: "%",
+    realtimeValue: (record) => record.cpu_steal,
+  },
+  {
     key: "gpu.usage",
     label: "GPU",
     kind: "percent",
